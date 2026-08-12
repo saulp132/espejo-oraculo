@@ -1,0 +1,6 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+numpy>=1.26
+opencv-python>=4.9
+uniface[cpu]>=3.7.1
+torch>=2.3
