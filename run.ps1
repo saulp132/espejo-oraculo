@@ -31,7 +31,7 @@ if(-not(Test-Path (Join-Path $root 'node_modules'))){
   try{& $pnpm install}finally{Pop-Location}
 }
 
-$backend=Start-Process -FilePath $python -ArgumentList @('-m','uvicorn','backend.app:app','--host','127.0.0.1','--port','8000') -WorkingDirectory $root -WindowStyle Hidden -PassThru
+$backend=Start-Process -FilePath $python -ArgumentList @('-m','uvicorn','backend.app:app','--host','127.0.0.1','--port','8000','--reload') -WorkingDirectory $root -WindowStyle Hidden -PassThru
 try{
   Write-Host 'El Espejo Oraculo estara disponible en http://127.0.0.1:5173'
   Push-Location $root

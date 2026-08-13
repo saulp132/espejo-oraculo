@@ -1,0 +1,227 @@
+.welcome small {
+  max-width: 540px;
+  margin-top: 18px;
+  color: #788682;
+  font-size: 8px;
+  line-height: 1.6;
+  letter-spacing: .08em;
+}
+
+.welcome > b {
+  margin-top: 10px;
+  color: #b9c4bf;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.presenceMeter {
+  width: min(290px, 55vw);
+  height: 1px;
+  background: rgba(212, 190, 135, .2);
+  overflow: hidden;
+}
+
+.presenceMeter i {
+  display: block;
+  height: 100%;
+  background: #ddc27e;
+  box-shadow: 0 0 12px #8edbd0;
+  transition: width .2s linear;
+}
+
+.brand small {
+  margin-left: 0;
+}
+
+.captureNarrative {
+  z-index: 12;
+}
+
+/* La antigua guía circular de luz no forma parte de la prueba de orientación. */
+.scene-pose .compass {
+  display: none !important;
+}
+
+.topLight {
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 46vh;
+  transform: translateX(-50%);
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% -12%, rgba(242, 216, 148, .52), rgba(181, 224, 211, .2) 26%, transparent 64%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.82) 48%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.82) 48%, transparent 100%);
+  animation: topLightReveal .7s ease both;
+}
+
+.topLight i {
+  position: absolute;
+  top: -12%;
+  left: 50%;
+  width: 1px;
+  height: 92%;
+  background: linear-gradient(to bottom, rgba(246, 221, 152, .62), rgba(162, 230, 217, .16), transparent);
+  transform-origin: top;
+  animation: lightRay 2.4s ease-in-out infinite;
+}
+
+.topLight i:nth-child(1) { transform: rotate(-18deg); }
+.topLight i:nth-child(2) { transform: rotate(0); animation-delay: -.8s; }
+.topLight i:nth-child(3) { transform: rotate(18deg); animation-delay: -1.6s; }
+
+@keyframes topLightReveal { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lightRay { 50% { opacity: .28; } }
+
+.cryptoGlyphs {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cryptoGlyphs i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  color: rgba(166, 222, 211, .55);
+  font: 300 clamp(18px, 2vw, 30px)/1 'Cormorant Garamond';
+  text-shadow: 0 0 16px rgba(102, 215, 198, .55);
+  animation: glyphSignal 3.8s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes glyphSignal {
+  0%, 100% { opacity: .12; transform: scale(.76) rotate(-7deg); }
+  48% { opacity: .8; transform: scale(1.08) rotate(3deg); }
+}
+
+.captureNarrative h1 {
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: .95;
+  animation: capturePhrase 4s linear both;
+}
+
+.captureNarrative h1 em {
+  color: #d8bd7c;
+}
+
+@keyframes capturePhrase {
+  0% { opacity: .12; filter: blur(12px); transform: translateY(8px); }
+  25% { opacity: .32; filter: blur(8px); transform: translateY(5px); }
+  50% { opacity: .56; filter: blur(4px); transform: translateY(2px); }
+  75%, 100% { opacity: 1; filter: blur(0); transform: none; }
+}
+
+.scene-presence .smokeVideo.ritualSmoke.captureSmoke {
+  opacity: .28;
+  transition: none;
+  animation: captureSmoke 4s linear both;
+}
+
+@keyframes captureSmoke {
+  0%, 25% { opacity: .52; }
+  50% { opacity: .43; }
+  75% { opacity: .35; }
+  100% { opacity: .28; }
+}
+
+.scene-presence .narrative:not(.captureNarrative) h1 {
+  animation: presenceWords 4s ease both;
+}
+
+.scene-geometry .narrative h1 {
+  animation: geometryWords 3s ease both;
+}
+
+.scene-geometry .narrative h1.sceneLine-1 {
+  animation: geometryFinalWords 3s ease both;
+}
+
+.scene-expression .narrative h1 {
+  animation: expressionWords 3.5s ease both;
+}
+
+.scene-expression .narrative h1.sceneLine-1 {
+  animation: expressionFinalWords 4.5s ease both;
+}
+
+@keyframes geometryWords {
+  0% { opacity: 0; filter: blur(12px); transform: translateY(8px); }
+  14%, 78% { opacity: 1; filter: blur(0); transform: none; }
+  100% { opacity: 0; filter: blur(7px); transform: translateY(-4px); }
+}
+
+@keyframes geometryFinalWords {
+  0% { opacity: 0; filter: blur(12px); transform: translateY(8px); }
+  10%, 86% { opacity: 1; filter: blur(0); transform: none; }
+  100% { opacity: 0; filter: blur(7px); transform: translateY(-4px); }
+}
+
+@keyframes expressionWords {
+  0% { opacity: 0; filter: blur(12px); transform: translateY(8px); }
+  14%, 78% { opacity: 1; filter: blur(0); transform: none; }
+  100% { opacity: 0; filter: blur(7px); transform: translateY(-4px); }
+}
+
+@keyframes expressionFinalWords {
+  0% { opacity: 0; filter: blur(12px); transform: translateY(8px); }
+  10%, 88% { opacity: 1; filter: blur(0); transform: none; }
+  100% { opacity: 0; filter: blur(7px); transform: translateY(-4px); }
+}
+
+@keyframes presenceWords {
+  0% {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(8px);
+  }
+  18%, 88% {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(-3px);
+  }
+}
+
+.scene-geometry .smokeVideo.ritualSmoke,
+.scene-pose .smokeVideo.ritualSmoke,
+.scene-expression .smokeVideo.ritualSmoke,
+.scene-reveal .smokeVideo.ritualSmoke {
+  opacity: .52;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 17%, transparent 39%, transparent 61%, #000 83%, #000 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 17%, transparent 39%, transparent 61%, #000 83%, #000 100%);
+  transition: opacity 1.8s ease;
+}
+
+.scene-geometry .smokeVideoDepth.ritualSmoke,
+.scene-pose .smokeVideoDepth.ritualSmoke,
+.scene-expression .smokeVideoDepth.ritualSmoke,
+.scene-reveal .smokeVideoDepth.ritualSmoke {
+  opacity: .36;
+  transform: scaleX(-1) scale(1.22);
+  filter: grayscale(1) sepia(.22) hue-rotate(120deg) saturate(.9) contrast(1.45) brightness(.88);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 20%, transparent 43%, transparent 57%, #000 80%, #000 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 20%, transparent 43%, transparent 57%, #000 80%, #000 100%);
+}
+
+.scene-geometry .smokeVideoTop.ritualSmoke,
+.scene-pose .smokeVideoTop.ritualSmoke,
+.scene-expression .smokeVideoTop.ritualSmoke,
+.scene-reveal .smokeVideoTop.ritualSmoke {
+  opacity: .38;
+  transform: scale(1.18);
+  transform-origin: center top;
+  filter: grayscale(1) sepia(.18) hue-rotate(120deg) saturate(.8) contrast(1.4) brightness(.82);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 34%, rgba(0,0,0,.68) 46%, transparent 66%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 34%, rgba(0,0,0,.68) 46%, transparent 66%);
+}
